@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Palette moderne : Teal (principal) + Rose (accent) */
+:root {
+  --background: #f0fdfa;
+  --foreground: #134e4a;
+  --primary: #0d9488;
+  --primary-hover: #0f766e;
+  --primary-light: #ccfbf1;
+  --accent: #ec4899;
+  --accent-hover: #db2777;
+  --accent-light: #fce7f3;
+  --card: #ffffff;
+  --card-border: #99f6e4;
+  --muted: #5eead4;
+  --muted-foreground: #0f766e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-card: var(--card);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f0fdfa;
+    --primary: #2dd4bf;
+    --primary-hover: #5eead4;
+    --primary-light: #0f766e;
+    --accent: #f472b6;
+    --accent-hover: #fb7185;
+    --accent-light: #831843;
+    --card: #1e293b;
+    --card-border: #0f766e;
+    --muted: #334155;
+    --muted-foreground: #94a3b8;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Dégradé de fond subtil pour le hero */
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--primary-light) 0%,
+    var(--background) 50%,
+    var(--accent-light) 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-gradient {
+    background: linear-gradient(
+      160deg,
+      #0f766e 0%,
+      var(--background) 40%,
+      #1e1b4b 100%
+    );
+  }
+}
+
+/* Lueur douce sur les cartes au survol */
+.card-glow:hover {
+  box-shadow: 0 0 0 1px var(--primary), 0 20px 40px -12px rgba(13, 148, 136, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px var(--primary), 0 20px 40px -12px rgba(45, 212, 191, 0.2);
+  }
+}
